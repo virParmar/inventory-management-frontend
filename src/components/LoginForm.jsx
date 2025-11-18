@@ -6,22 +6,23 @@ const LoginForm = () => {
     const [password, setPassword] = useState('')
     const handleLoginForm = async (e) => {
         e.preventDefault();
-        
-        try{
+        try {
             const response = await fetch("http://localhost:5000/api/auth/login", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
                 },
-                body: JSON.stringify({ email, password }), 
+                body: JSON.stringify({ email, password }),
             });
             const data = await response.json();
-            if(response.ok){
+            if (response.ok) {
                 alert(data.message || "Login successful!")
-            }else{
+                localStorage.setItem("token", data.token);
+                localStorage.setItem("role", data.role);
+            } else {
                 alert(data.message || "Login failed. Try again.")
             }
-        }catch(err){
+        } catch (err) {
             console.error(err);
         }
         setEmail('');

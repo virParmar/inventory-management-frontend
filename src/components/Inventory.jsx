@@ -2,7 +2,8 @@ import React, { useEffect, useState } from "react";
 import "../styles/Inventory.css"; // keep or remove, no design dependency
 
 const API_BASE = "http://localhost:5000/api/products";
-const token = localStorage.getItem("authToken") || "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MDMxNjI1NzAwMGY3MmEyN2Q0OWJkYiIsInJvbGUiOiJzdXBlcmFkbWluIiwiaWF0IjoxNzYyMjU5MjY2LCJleHAiOjE3NjIzNDU2NjZ9.-cviNp1pArWaUHIeAciwG9jToVJpxTRJ03AwDyrNx8Q"; // or hardcode token for testing
+const token = localStorage.getItem("token"); // or hardcode token for testing
+const role = localStorage.getItem("role");
 
 export default function Inventory() {
   const [allProducts, setAllProducts] = useState([]); // full list from backend
@@ -243,7 +244,7 @@ export default function Inventory() {
       <tr key={item._id}>
         <td>{idx + 1}</td>
         <td>{item.name}</td>
-        <td>₹{item.sellingPrice}</td>
+        {role === "superadmin" && <td>₹{item.sellingPrice}</td>}
         <td>{item.purchasePrice ? `₹${item.purchasePrice}` : "-"}</td>
         <td>{item.discount ?? "-"}</td>
         <td>{item.quantity ?? 0}</td>
@@ -314,7 +315,7 @@ export default function Inventory() {
             <tr>
               <th>SN</th>
               <th>Name</th>
-              <th>Selling</th>
+              {role === "superadmin" && <th>Selling</th>}
               <th>Purchase</th>
               <th>Discount</th>
               <th>Qty</th>
@@ -336,7 +337,7 @@ export default function Inventory() {
             <tr>
               <th>SN</th>
               <th>Name</th>
-              <th>Selling</th>
+              {role === "superadmin" && <th>Selling</th>}
               <th>Purchase</th>
               <th>Discount</th>
               <th>Qty</th>
